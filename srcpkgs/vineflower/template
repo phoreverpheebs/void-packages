@@ -1,0 +1,23 @@
+# Template file for 'vineflower'
+pkgname=vineflower
+version=1.11.2
+revision=1
+hostmakedepends="openjdk17"
+depends="virtual?java-runtime"
+short_desc="Modern Java Decompiler"
+maintainer="phoebe <phoebe@flowerfield.dev>"
+license="Apache-2.0"
+homepage="https://vineflower.org/"
+distfiles="https://github.com/Vineflower/vineflower/archive/refs/tags/${version}.tar.gz"
+checksum=f37543cd5e99e0f74870dd2a5d2b8e84a03711ab6bf0c89a5377affea8547027
+
+do_build() {
+	./gradlew --no-dademon build
+}
+
+do_install() {
+	vmkdir usr/share/vineflower
+
+	vinstall build/libs/vineflower-${version}+local.jar 644 usr/share/vineflower vineflower.jar
+	vbin ${FILESDIR}/vineflower
+}
